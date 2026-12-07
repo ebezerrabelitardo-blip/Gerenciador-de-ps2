@@ -1,15 +1,26 @@
 name: Compilar ELF
+
 on:
   push:
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Mostrar arquivos
+        run: |
+          ls -la
+          ls -la src
+
       - name: Compilar com ps2dev
-        run: docker run --rm -v "$PWD":/src -w /src ps2dev/ps2dev:latest sh -c "apk add --no-cache make && make"
+        run: |
+          docker run --rm -v "$PWD":/src -w /src ps2dev/ps2dev:latest sh -c "apk add --no-cache make && make"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: OPL Ultimate
-          path: OPL Ultimate.elf
+          name: OPL-Ultimate
+          path: OPL_ULTIMATE.ELF
+          if-no-files-found: error
