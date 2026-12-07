@@ -1,18 +1,14 @@
-EE_BIN = gerenciador.elf
-EE_OBJS = main.o usbd_irx.o usbhdfsd_irx.o
-EE_LIBS = -ldebug -lpatches -lpad -lkernel
-BIN2C = $(PS2SDK)/bin/bin2c
+# OPL Ultimate - PS2SDK Makefile
+# Requer PS2SDK instalado e configurado no ambiente.
 
-all: $(EE_BIN)
+EE_BIN  = OPL_ULTIMATE.ELF
+EE_OBJS = src/main.o
+EE_LIBS = -ldebug
 
-usbd_irx.c: $(PS2SDK)/iop/irx/usbd.irx
-	$(BIN2C) $< $@ usbd_irx
-
-usbhdfsd_irx.c: $(PS2SDK)/iop/irx/usbhdfsd.irx
-	$(BIN2C) $< $@ usbhdfsd_irx
-
-clean:
-	rm -f $(EE_BIN) $(EE_OBJS) usbd_irx.c usbhdfsd_irx.c
+# PS2SDK padrao
+ifeq ($(PS2SDK),)
+$(error PS2SDK nao esta definido. Configure o PS2SDK antes de compilar.)
+endif
 
 include $(PS2SDK)/samples/Makefile.pref
 include $(PS2SDK)/samples/Makefile.eeglobal
