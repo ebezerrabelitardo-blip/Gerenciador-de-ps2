@@ -11,5 +11,5 @@ jobs:
         run: docker run --rm -v "$PWD":/src -w /src ps2dev/ps2dev:latest sh -c "apk add --no-cache make && make"
       - uses: actions/upload-artifact@v4
         with:
-          name: gerenciador-ps2
-          path: gerenciador.elf
+          name: OPL Ultimate
+          path: OPL Ultimate.elf
